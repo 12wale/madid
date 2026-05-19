@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madid Mostafa</title>
+  <style>
+    :root {
+      --ink: #1a1f1d;
+      --muted: #6b7370;
+      --line: #e5e9e7;
+      --surface: #f8faf9;
+      --card: #ffffff;
+      --saffron: #c9801a;
+      --leaf: #2d6a4f;
+      --chili: #a83a2a;
+      --seed: #ede1c4;
+      --shadow: 0 8px 24px rgba(26, 31, 29, 0.08);
+      --shadow-lg: 0 20px 40px rgba(26, 31, 29, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f9f8f6 0%, #f5f7f6 100%);
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    main {
+      width: min(1040px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1.08fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .visual {
+      min-height: 520px;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+      box-shadow: var(--shadow-lg);
+      transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+
+    .visual:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 48px rgba(26, 31, 29, 0.16);
+    }
+
+    .visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 300ms ease;
+    }
+
+    .visual:hover img {
+      transform: scale(1.02);
+    }
+
+
+
+    .brand-strip {
+      position: absolute;
+      inset: auto 28px 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      color: #fffef9;
+      background: rgba(26, 31, 29, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-strip strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-strip span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--leaf);
+      font-weight: 800;
+      letter-spacing: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 4vw, 48px);
+    }
+
+    .eyebrow {
+      color: var(--leaf);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      margin: 0;
+      letter-spacing: -0.5px;
+      font-weight: 600;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+      margin: 18px 0 28px;
+      max-width: 56ch;
+    }
+
+    .manager {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: all 200ms ease;
+    }
+
+    .manager:hover {
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .manager h2 {
+      font-size: 18px;
+      margin: 0 0 6px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+
+    .manager p {
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 76px;
+      padding: 16px;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      transition: all 200ms ease;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--leaf);
+      box-shadow: var(--shadow-lg);
+      outline: none;
+    }
+
+    .icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 18px;
+      background: var(--leaf);
+      font-weight: 500;
+    }
+
+    .contact-link:nth-child(2) .icon {
+      background: var(--chili);
+    }
+
+    .contact-link:nth-child(3) .icon {
+      background: var(--saffron);
+    }
+
+    .contact-link:nth-child(4) .icon {
+      background: #5d4a38;
+    }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      display: block;
+      overflow-wrap: anywhere;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 24px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .note b {
+      color: var(--ink);
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 16px;
+        align-items: start;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .visual {
+        min-height: 360px;
+        border-radius: 14px;
+      }
+
+      .brand-strip {
+        inset: auto 20px 20px 20px;
+        padding: 16px 18px;
+      }
+
+      .card {
+        padding: clamp(20px, 4vw, 32px);
+      }
+
+      h1 {
+        font-size: clamp(26px, 5vw, 40px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 12px;
+      }
+
+      main {
+        gap: 20px;
+      }
+
+      .visual {
+        min-height: 280px;
+        border-radius: 12px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .contact-link {
+        min-height: 68px;
+        padding: 14px;
+        border-radius: 8px;
+      }
+
+      .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+      }
+
+      .manager {
+        padding: 16px;
+        border-radius: 8px;
+        gap: 12px;
+      }
+
+      .avatar {
+        width: 56px;
+        height: 56px;
+      }
+
+      .manager h2 {
+        font-size: 16px;
+      }
+
+      .brand-strip {
+        inset: auto 16px 16px 16px;
+        padding: 14px 16px;
+        border-radius: 10px;
+      }
+
+      .brand-strip strong {
+        font-size: 16px;
+      }
+
+      .brand-strip span {
+        font-size: 12px;
+      }
+
+      .card {
+        padding: clamp(16px, 4vw, 24px);
+      }
+
+      h1 {
+        font-size: clamp(24px, 5vw, 32px);
+      }
+
+      .lead {
+        font-size: 15px;
+        margin: 14px 0 20px;
+      }
+    }
+
+    /* Dark Mode */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f5f5f5;
+        --muted: #b0b0b0;
+        --line: #2a2a2a;
+        --surface: #1a1a1a;
+        --card: #0f0f0f;
+        --saffron: #d9941f;
+        --leaf: #4a9d6f;
+        --chili: #d65a50;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.6);
+      }
+
+      body {
+        background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+      }
+
+      .visual {
+        background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+      }
+
+      .brand-strip {
+        background: rgba(245, 245, 245, 0.08);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .brand-strip span {
+        color: rgba(245, 245, 245, 0.65);
+      }
+
+      .card {
+        background: #151515;
+        border-color: #2a2a2a;
+      }
+
+      .manager {
+        background: #1a1a1a;
+        border-color: #2a2a2a;
+      }
+
+      .manager:hover {
+        background: #1f1f1f;
+      }
+
+      .contact-link {
+        background: #1a1a1a;
+        border-color: #2a2a2a;
+      }
+
+      .contact-link:hover,
+      .contact-link:focus-visible {
+        background: #1f1f1f;
+        border-color: var(--leaf);
+      }
+
+      .lead {
+        color: #b0b0b0;
+      }
+
+      .manager p {
+        color: #b0b0b0;
+      }
+
+      .note {
+        border-top-color: #2a2a2a;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Export manager contact page">
+    <section class="visual" aria-label="Spices and seeds visual">
+      <img src="image.png" alt="Spices and seeds" />
+      <div class="brand-strip">
+        <div>
+          <strong>Radici</strong>
+          <span>Premium herbs, spices, seeds, and export supply.</span>
+        </div>
+        <img src="logo.png" alt="Radici logo" class="badge" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 auto;" />
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">International Trade & Export Manager</p>
+      <h1>Madid Mostafa</h1>
+      <p class="lead">
+        Use the quickest channel below for shipment inquiries, price lists, product availability,
+        samples, and international order coordination.
+      </p>
+
+      <div class="manager">
+        <img src="logo.png" alt="Radici" class="avatar" />
+        <div>
+          <h2>Head Of Exports</h2>
+          <p>Radici</p>
+        </div>
+      </div>
+
+      <div class="contact-grid" aria-label="Contact methods">
+        <a class="contact-link" href="mailto:organic@le-radici.com">
+          <span class="icon" aria-hidden="true">✉</span>
+          <span>
+            <span class="label">Email</span>
+            <span class="value">madid.mostafa@le-radici.com</span>
+          </span>
+        </a>
+
+        <a class="contact-link" href="tel:+20 102 571 3401">
+          <span class="icon" aria-hidden="true">☎</span>
+          <span>
+            <span class="label">Phone</span>
+            <span class="value">+20 102 571 3401</span>
+          </span>
+        </a>
+
+        <a class="contact-link" href="https://wa.me/201025713401">
+          <span class="icon" aria-hidden="true">☏</span>
+          <span>
+            <span class="label">WhatsApp</span>
+            <span class="value">+20 102 571 3401</span>
+          </span>
+        </a>
+
+        <a class="contact-link" href="https://www.linkedin.com/in/madid-mostafa-879485304?utm_source=share_via&utm_content=profile&utm_medium=member_ios">
+          <span class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+            </svg>
+          </span>
+          <span>
+            <span class="label">LinkedIn</span>
+            <span class="value">Madid Mostafa</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="note">
+        <span aria-hidden="true">●</span>
+        <span><b>Export support:</b> bulk orders, packing details, certificates, lead times, and shipping documents.</span>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
